@@ -758,7 +758,7 @@
     const cats = [
       ['all', 'All'],
       ['agents', 'AI Agents'],
-      ['tools', 'Tools'],
+      ['tools', 'Apps & Tools'],
       ['ml', 'ML & NLP'],
     ];
 
@@ -815,7 +815,16 @@
     if (slug) {
       const post = posts.find(p => p.slug === slug);
       if (post) {
-        const back = el('a', { class: 'px-btn', href: '#/blogs' }, '← Back to Blogs');
+        const navRow = el('div', { class: 'pub-actions', style: 'margin-top:0; margin-bottom:14px;' });
+        navRow.append(el('a', { class: 'px-btn', href: '#/blogs' }, '← Back to Blogs'));
+        if (post.externalUrl) {
+          navRow.append(el('a', {
+            class: 'px-btn',
+            href: post.externalUrl,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+          }, `${post.externalLabel || 'Read Original'} ↗`));
+        }
         const art = el('article', { class: 'blog-article' });
         const meta = el('div', { class: 'blog-meta' });
         meta.append(el('span', { class: 'pixel-tag solid' }, post.tag), el('time', {}, post.date), el('span', {}, post.readTime));
@@ -832,7 +841,7 @@
           }
         }
         art.append(body);
-        host.append(back, art);
+        host.append(navRow, art);
         return;
       }
     }
@@ -840,7 +849,7 @@
     host.append(
       el('p', { class: 'eyebrow' }, 'Writing & Notes'),
       el('h1', {}, 'Blogs'),
-      el('p', { class: 'lede' }, 'Technical notes on multi-agent architectures, multimodal LLM safety, and building evidence-grounded tools.')
+      el('p', { class: 'lede' }, 'Technical notes on multimodal LLM safety, LLM deployment, temporal graph learning, and complex networks.')
     );
 
     const tags = ['All', ...new Set(posts.map(p => p.tag))];
@@ -858,6 +867,14 @@
         const readBtn = el('a', { class: 'px-btn', href: `#/blogs/${post.slug}` }, 'Read post →');
         const actions = el('div', { class: 'pub-actions' });
         actions.append(readBtn);
+        if (post.externalUrl) {
+          actions.append(el('a', {
+            class: 'px-btn',
+            href: post.externalUrl,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+          }, `${post.externalLabel || 'External Doc'} ↗`));
+        }
         card.append(meta, h2, el('p', {}, post.excerpt), actions);
         return card;
       }));
