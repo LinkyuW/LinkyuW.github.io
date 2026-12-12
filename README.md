@@ -17,5 +17,5 @@ python -m http.server 8765
 Then open `http://127.0.0.1:8765/`.
 
 ## Credits
-- Visual & interaction architecture inspired by [xinrui-z/xinrui-z.github.io](https://github.com/xinrui-z/xinrui-z.github.io) (MIT License) and [geezer565/geezer565.github.io](https://github.com/geezer565/geezer565.github.io).
+- Visual & interaction architecture inspired by [xinrui-z/xinrui-z.github.io](https://github.com/xinrui-z/xinrui-z.github.io) (MIT License).
 - Fonts licensed under the SIL Open Font License (`fonts/OFL.txt`).
