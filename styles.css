@@ -348,11 +348,23 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 .blog-article { margin-top: 8px; }
 .blog-article h1 { font-size: 40px; line-height: 1.12; margin: 12px 0 12px; }
 .blog-article .blog-meta { margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.blog-article .prose[lang="zh-CN"] { font-family: var(--mono), "PingFang SC", "Microsoft YaHei", sans-serif; }
+.blog-article .prose h3 { margin: 24px 0 10px; font-size: 19px; color: var(--ink); }
 .blog-article pre {
   margin: 18px 0; padding: 14px 16px; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
   font: 400 13px/1.6 var(--mono); overflow-x: auto; white-space: pre-wrap;
 }
 .blog-article .entries { margin: 12px 0 20px; font-size: 15px; }
+.blog-ol { margin: 12px 0 20px; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; color: var(--ink-soft); }
+.blog-table-wrap { margin: 16px 0 24px; overflow-x: auto; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.blog-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; text-align: left; }
+.blog-table th {
+  padding: 8px 12px; background: var(--ink); color: var(--paper);
+  font: 400 11px/1.4 var(--pixel); text-transform: uppercase; border-right: 1px solid var(--paper);
+}
+.blog-table th:last-child { border-right: 0; }
+.blog-table td { padding: 9px 12px; border-top: 1px dashed var(--muted); border-right: 1px solid var(--faint); vertical-align: top; color: var(--ink-soft); }
+.blog-table td:last-child { border-right: 0; }
 
 /* ── Games Page ── */
 .games-grid { display: grid; gap: 24px; margin-top: 22px; }

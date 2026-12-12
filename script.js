@@ -586,9 +586,11 @@
       const head = el('div', { class: 'card-head' });
       head.append(el('h3', {}, item.school), el('span', { class: 'pixel-tag solid' }, item.badge));
       card.append(head, el('p', { class: 'card-sub' }, item.degree), el('p', { class: 'card-meta' }, `${item.when} · ${item.location}`));
-      const ul = el('ul', { class: 'entries' });
-      for (const n of item.notes || []) ul.append(el('li', {}, n));
-      card.append(ul);
+      if ((item.notes || []).length) {
+        const ul = el('ul', { class: 'entries' });
+        for (const n of item.notes) ul.append(el('li', {}, n));
+        card.append(ul);
+      }
       eduGrid.append(card);
     }
     eduSec.append(eduGrid);
@@ -830,14 +832,36 @@
         meta.append(el('span', { class: 'pixel-tag solid' }, post.tag), el('time', {}, post.date), el('span', {}, post.readTime));
         art.append(el('h1', {}, post.title), meta);
         const body = el('div', { class: 'prose' });
+        if (post.bodyLang) body.setAttribute('lang', post.bodyLang);
         for (const b of post.blocks || []) {
           if (b.type === 'p') body.append(el('p', {}, b.text));
           else if (b.type === 'h2') body.append(el('h2', {}, b.text));
+          else if (b.type === 'h3') body.append(el('h3', {}, b.text));
           else if (b.type === 'pre') body.append(el('pre', {}, b.text));
           else if (b.type === 'ul') {
             const ul = el('ul', { class: 'entries' });
             for (const item of b.items || []) ul.append(el('li', {}, item));
             body.append(ul);
+          } else if (b.type === 'ol') {
+            const ol = el('ol', { class: 'blog-ol' });
+            for (const item of b.items || []) ol.append(el('li', {}, item));
+            body.append(ol);
+          } else if (b.type === 'table') {
+            const wrap = el('div', { class: 'blog-table-wrap' });
+            const tbl = el('table', { class: 'blog-table' });
+            const thead = el('thead');
+            const htr = el('tr');
+            for (const h of b.headers || []) htr.append(el('th', {}, h));
+            thead.append(htr);
+            const tbody = el('tbody');
+            for (const row of b.rows || []) {
+              const tr = el('tr');
+              for (const cell of row) tr.append(el('td', {}, cell));
+              tbody.append(tr);
+            }
+            tbl.append(thead, tbody);
+            wrap.append(tbl);
+            body.append(wrap);
           }
         }
         art.append(body);
