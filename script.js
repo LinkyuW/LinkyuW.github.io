@@ -837,6 +837,7 @@
           if (b.type === 'p') body.append(el('p', {}, b.text));
           else if (b.type === 'h2') body.append(el('h2', {}, b.text));
           else if (b.type === 'h3') body.append(el('h3', {}, b.text));
+          else if (b.type === 'h4') body.append(el('h4', {}, b.text));
           else if (b.type === 'pre') body.append(el('pre', {}, b.text));
           else if (b.type === 'ul') {
             const ul = el('ul', { class: 'entries' });
