@@ -810,7 +810,7 @@
 
   function renderBlogs(slug) {
     const host = document.querySelector('[data-blogs]');
-    const posts = SITE.blogs || [];
+    const posts = [...(SITE.blogs || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     if (!host) return;
     host.replaceChildren();
 

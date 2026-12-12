@@ -241,8 +241,8 @@ window.SITE = {
       {
         key: 'builds',
         name: 'Agent & Tool Builds',
-        span: '2026.06 – now',
-        start: '2026-06-01',
+        span: '2023.12 – now',
+        start: '2023-12-01',
         end: 'now',
         blurb: 'PlantGo WeChat Mini Program, Campus Multi-Agent Assistant, SecretPaperReader (Moo), and Marketing-RSI.',
         more: '#/projects',
@@ -285,12 +285,9 @@ window.SITE = {
       'Looking ahead to graduate school, I am expanding toward embodied intelligence and embedded AI systems—connecting agentic reasoning with real-world physical hardware. Outside research and code, I care deeply about art, philosophy, and black cats, and unwind in Hyrule, New Horizons, and Pelican Town.',
     ],
     news: [
-      ['2026.12', 'Verified Marketing-RSI at 30/30 across 10 synthetic campaign holdout groups with local Ollama Gemma 4 (26B) and full automated unit tests.'],
       ['2026.09', 'Admitted via recommendation to Southeast University (985) as an M.S. candidate in Artificial Intelligence (matriculating September 2027).'],
-      ['2026.06', 'Approved as Project Leader for the 2026–2027 Provincial College Students’ Innovation & Entrepreneurship Training Program; shipped Campus Knowledge Base Multi-Agent Assistant.'],
       ['2026.03', 'Completed research assistantship at Beihang University on concept-axiomatization multi-turn jailbreaks against LVLMs (>90% average ASR on SafeBench).'],
       ['2026.01', 'First-author paper on digital-real integration and urban total factor energy efficiency accepted in Energy Sources, Part B (SCI Q4).'],
-      ['2025.12', 'Awarded the Chinese National Scholarship and Grand Prize in the Guangdong "Challenge Cup" Extracurricular Academic Science and Technology Works Competition.'],
     ],
     education: [
       {
@@ -336,9 +333,9 @@ window.SITE = {
       ['2024–2026', 'Project Leader, Provincial College Students’ Innovation & Entrepreneurship Training Program (2024–2025, Completed)'],
     ],
     skills: [
-      { title: 'AI & Agents', items: ['LLM Agents & Multi-Agent Routing', 'RAG & Evidence Grounding', 'Function Calling & Dynamic Skills', 'SFT / LoRA (PEFT)', 'Multimodal Red-Teaming', 'Prompt & Context Engineering'] },
-      { title: 'ML & Research', items: ['PyTorch & Scikit-learn', 'Double Machine Learning (DML)', 'Generalized Random Forests (GRF)', 'Multilayer Networks & Info Theory', 'NLP / Topic Modeling / SHAP', 'PLUS–InVEST & MIRT'] },
-      { title: 'Engineering', items: ['Python, SQL, Java, C', 'FastAPI, Redis, ChromaDB', 'Docker & Git', 'HTML / CSS / JavaScript', 'LaTeX & Scientific Writing', 'Scrapy & Selenium'] },
+      { title: 'AI & Agents', items: ['LLM Agents & Multi-Agent Routing', 'RAG & Evidence Grounding', 'Function Calling & Dynamic Skills', 'SFT / LoRA (PEFT)'] },
+      { title: 'ML & Research', items: ['PyTorch & Scikit-learn', 'Double Machine Learning (DML)', 'Multilayer Networks & Info Theory'] },
+      { title: 'Engineering', items: ['Python, SQL, Java, C', 'FastAPI, Redis, ChromaDB', 'Docker & Git', 'HTML / CSS / JavaScript', 'Scrapy & Selenium'] },
       { title: 'Exploring', items: ['Embodied Intelligence', 'Embedded AI Systems', 'Pixel Art & Interactive UI', 'Art & Philosophy'] },
     ],
   },
