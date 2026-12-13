@@ -338,8 +338,8 @@ window.SITE = {
     areas: [
       {
         num: '01',
-        title: 'AI Agents & Self-Evolving Workflows',
-        text: 'Multi-agent routing, 3-tier working/episodic/profile memory, dynamic skill injection, and strict evidence-boundary tooling with local and cloud LLMs.',
+        title: 'Temporal forecasting on dynamic graphs',
+        text: 'How to achieve efficient and highly accurate link prediction, and integrate it with biology and sociology.',
       },
       {
         num: '02',
@@ -453,7 +453,7 @@ window.SITE = {
       title: 'PlantGo',
       subtitle: 'Urban Plant Collection WeChat Mini Program · In Development',
       when: '2026 · WIP',
-      description: 'An isometric voxel-style WeChat Mini Program (in development) for scanning urban plants and collecting them into city-organized botanical dexes with daily plant diaries and shareable cards. It pairs a custom Canvas 2D isometric voxel engine shared between Mini Program and Web Demo with a zero-dependency Node.js CloudRun/ECS recognition backend featuring Latin-binomial taxonomic normalization and local-first cloud sync.',
+      description: 'An isometric voxel-style WeChat Mini Program (in development) for scanning urban plants and collecting them into city-organized botanical dexes with daily plant diaries and shareable cards.',
       highlights: [],
       tags: ['WeChat Mini Program', 'Canvas 2D Voxel', 'Node.js', 'CloudRun', 'Private Repo'],
       links: [],
