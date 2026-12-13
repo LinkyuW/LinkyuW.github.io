@@ -761,7 +761,6 @@
       ['all', 'All'],
       ['agents', 'AI Agents'],
       ['tools', 'Apps & Tools'],
-      ['ml', 'ML & NLP'],
     ];
 
     function draw(cat) {

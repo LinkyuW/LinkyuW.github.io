@@ -241,13 +241,12 @@ window.SITE = {
       {
         key: 'builds',
         name: 'Agent & Tool Builds',
-        span: '2023.12 – now',
-        start: '2023-12-01',
+        span: '2025.01 – now',
+        start: '2025-01-01',
         end: 'now',
-        blurb: 'PlantGo WeChat Mini Program, Campus Multi-Agent Assistant, SecretPaperReader (Moo), and Marketing-RSI.',
+        blurb: 'PlantGo WeChat Mini Program, SecretPaperReader (Moo), and Marketing-RSI.',
         more: '#/projects',
         leaves: [
-          { year: 'Jun 2026', title: 'Campus Multi-Agent Assistant', text: '93.1% intent accuracy, ChromaDB + Redis 3-tier memory, dynamic Skills, LLM-as-Judge.' },
           { year: '2026', title: 'SecretPaperReader (Moo)', text: 'Stealth desktop PDF paper reader with bilingual translation and PDF annotation write-back.' },
           { year: 'Dec 2026', title: 'Marketing-RSI & PlantGo', text: 'Verified Marketing-RSI (30/30 local Gemma 4) and actively developing PlantGo voxel Mini Program.' },
         ],
@@ -259,7 +258,7 @@ window.SITE = {
         start: '2027-09-01',
         end: '2027-10-01',
         future: true,
-        blurb: 'Admitted via recommendation (985) to pursue an M.S. in Artificial Intelligence at Southeast University.',
+        blurb: 'Admitted via recommendation to pursue an M.S. in Artificial Intelligence at Southeast University.',
         more: '#/about',
         leaves: [],
       },
@@ -272,7 +271,7 @@ window.SITE = {
     ],
     marks: [
       { vine: 'causal ml', date: '2026-01-15', title: 'First-author SCI paper accepted', text: 'Energy Sources, Part B accepted our DML study on digital-real integration and urban energy efficiency.' },
-      { vine: 'ai agents', date: '2026-06-20', title: 'Campus Multi-Agent & SecretPaperReader', text: 'Shipped a 3-tier memory multi-agent assistant and stealth desktop paper reader.' },
+      { vine: 'ai agents', date: '2026-06-20', title: 'SecretPaperReader (Moo)', text: 'Shipped a stealth desktop paper reader with bilingual translation and PDF write-back.' },
       { vine: 'mllm safety', date: '2026-09-25', title: 'Admitted to Southeast University (M.S. AI)', text: 'Recommended admission to pursue graduate research in Artificial Intelligence.' },
       { vine: 'ai agents', date: '2026-12-08', title: 'Marketing-RSI 30/30 Gemma 4 holdout', text: 'Verified evidence-grounded tool execution across 10 independent synthetic campaign groups.' },
     ],
@@ -280,25 +279,23 @@ window.SITE = {
 
   about: {
     intro: [
-      'I’m Xiaoqiao Peng (online as Linkyu), a senior undergraduate in Data Science and Big Data Technology at Guangdong University of Finance & Economics (GPA 4.08/5.00, Rank 2/53) and an incoming M.S. student in Artificial Intelligence at Southeast University (starting September 2027).',
-      'My work sits between empirical machine learning and LLM engineering: on the research side, I investigate multimodal LLM safety and jailbreak vulnerabilities, causal machine learning (Double Machine Learning, Generalized Random Forests), and complex multilayer networks; on the systems side, I build multi-agent workflows, evidence-grounded RAG pipelines, and lightweight desktop tools.',
-      'Looking ahead to graduate school, I am expanding toward embodied intelligence and embedded AI systems—connecting agentic reasoning with real-world physical hardware. Outside research and code, I care deeply about art, philosophy, and black cats, and unwind in Hyrule, New Horizons, and Pelican Town.',
+      'I’m Xiaoqiao Peng, an incoming M.S. student in Artificial Intelligence at Southeast University (starting September 2027).',
+      'During my undergraduate studies, I conducted research in causal machine learning and econometrics, and later developed a strong interest in complex systems. In graduate school, I will continue to explore complex systems—specifically, how to perform temporal forecasting on dynamic graphs so as to better inform research related to network structures, such as computational social science.',
+      'On the engineering side, I am interested in agent development and hope to understand how to maximize the potential of models. I also want to learn about embodied AI and explore hardware–software integration. Beyond research and programming, I am also interested in philosophy, music, art, and games. Carpe diem!',
     ],
     news: [
-      ['2026.09', 'Admitted via recommendation to Southeast University (985) as an M.S. candidate in Artificial Intelligence (matriculating September 2027).'],
+      ['2026.09', 'Admitted via recommendation to Southeast University as an M.S. candidate in Artificial Intelligence (matriculating September 2027).'],
       ['2026.03', 'Completed research assistantship at Beihang University on concept-axiomatization multi-turn jailbreaks against LVLMs (>90% average ASR on SafeBench).'],
       ['2026.01', 'First-author paper on digital-real integration and urban total factor energy efficiency accepted in Energy Sources, Part B (SCI Q4).'],
     ],
     education: [
       {
         school: 'Southeast University',
-        badge: '985 · Incoming',
+        badge: 'Incoming',
         degree: 'M.S. in Artificial Intelligence (Admitted via Recommendation)',
         when: 'Sep 2027 – Jun 2030',
         location: 'Nanjing, China',
-        notes: [
-          'Focus areas: AI Agents, Multimodal Foundation Model Safety, Embodied Intelligence, and Embedded AI.',
-        ],
+        notes: [],
       },
       {
         school: 'Guangdong University of Finance & Economics',
@@ -489,35 +486,6 @@ window.SITE = {
         { label: 'GitHub', url: 'https://github.com/LinkyuW/SecretPaperReader' },
         { label: 'Releases', url: 'https://github.com/LinkyuW/SecretPaperReader/releases/latest' },
       ],
-    },
-    {
-      key: 'campus-agent',
-      category: 'agents',
-      title: 'Campus Knowledge Base Multi-Agent Assistant',
-      subtitle: 'Independent Full-Stack Agent System',
-      when: 'Jun 2026 – Aug 2026',
-      description: 'An end-to-end LLM campus Q&A platform integrating 3-way intent recognition, query-rewritten ChromaDB RAG, primary/auxiliary sub-agent routing, dynamic Markdown/JSON skill injection, Redis + ChromaDB 3-tier memory, and LLM-as-Judge evaluation.',
-      highlights: [
-        '93.1% intent accuracy fusing LLM few-shot reasoning, embedding similarity, and pattern matching.',
-        'Sub-query rewriting + parallel ChromaDB retrieval + content-hash deduplication + LLM reranking.',
-        '3-tier memory (async Redis working memory, ChromaDB episodic summaries & user profiles in thread pool) + 4-dimension LLM-as-Judge suite.',
-      ],
-      tags: ['Python', 'FastAPI', 'Claude API', 'Redis', 'ChromaDB', 'Docker'],
-      links: [],
-    },
-    {
-      key: 'guangfu-heritage',
-      category: 'ml',
-      title: 'Guangfu Cultural Heritage Consumption Drivers',
-      subtitle: 'NLP & Interpretable ML Analysis · National 3rd Prize',
-      when: 'Sep 2024 – May 2025',
-      description: 'Analyzed consumer emotional drivers behind Lingnan / Guangfu intangible cultural heritage creative products by combining large-scale review mining, Structural Equation Modeling, and interpretable gradient boosting.',
-      highlights: [
-        'Scraped and cleaned large-scale Taobao and Weibo review corpora for sentiment, LDA topic, and semantic co-occurrence analysis.',
-        'Modeled purchase conversion pathways via Structural Equation Modeling and ranked key drivers with XGBoost + SHAP.',
-      ],
-      tags: ['XGBoost', 'SHAP', 'LDA', 'SEM', 'NLP'],
-      links: [],
     },
   ],
 
