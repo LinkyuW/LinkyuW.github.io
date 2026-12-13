@@ -440,7 +440,7 @@ window.SITE = {
       title: 'Marketing-RSI v2',
       subtitle: 'Zero-LoRA 8-Component Harness RSI · Compliance & VOC Multi-Agent Platform',
       when: '2026',
-      description: 'A zero-LoRA self-evolving multi-agent platform for marketing compliance review and Voice-of-Customer (VOC) root-cause attribution. Instead of fine-tuning model weights, it evolves an 8-component HarnessTree (prompts, tool guidance, SOPs, deterministic guardrails, context compaction, experience library, intent routing, and Qdrant+BM25 hybrid RAG) alongside Redis+Qdrant 3-tier memory, AAIF SKILL.md loading, and OpenAI Responses + MCP protocol support. Failed receipts and human corrections feed into an async evolution loop guarded by a 4-step HarnessGate, isolated holdout evaluation, canary routing, and automatic circuit breaking.',
+      description: 'An RSI Harness-based self-evolving multi-agent platform for marketing compliance review and VOC root-cause attribution. It evolves an 8-component HarnessTree with 3-tier memory, and turns failed receipts plus human corrections into an async evolution loop with HarnessGate, holdout evaluation, canary routing, and circuit breaking.',
       highlights: [],
       tags: ['Python 3.12', 'FastAPI', 'Harness RSI', 'Multi-Agent', 'Qdrant / Redis', 'MCP'],
       links: [
@@ -769,17 +769,17 @@ window.SITE = {
       {
         title: 'The Legend of Zelda: Breath of the Wild',
         meta: 'Nintendo Switch · Open-World Adventure',
-        note: 'Climbing a tower with zero UI clutter and realizing every distant mountain is actually reachable. Still my benchmark for quiet curiosity and environmental storytelling.',
+        note: 'Climbing high peaks always brings unexpected surprises.',
       },
       {
         title: 'Animal Crossing: New Horizons',
         meta: 'Nintendo Switch · Life Simulation',
-        note: 'Slow mornings checking turnip prices, rearranging museum paths, and watching seasonal weather shift across the island—basically the cozy cousin of a 1-bit weather sky.',
+        note: 'Spending time with friendly little animals, slowly feeling the passage of time.',
       },
       {
         title: 'Stardew Valley',
         meta: 'PC / Switch · Farming RPG',
-        note: 'Pixel-art comfort at its finest: planning sprinkler grids like an optimization problem by day and wandering down to the docks in the rain by night.',
+        note: 'I want to live in a world like that too.',
       },
     ],
   },
