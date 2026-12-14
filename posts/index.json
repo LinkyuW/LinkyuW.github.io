@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "qwen4-35b-colab-api",
+    "title": "Deploying Qwen4-35B-A3B GGUF on Google Colab with a Local OpenAI-Compatible API",
+    "date": "2026-12-12",
+    "tag": "LLM Systems",
+    "readTime": "6 min read",
+    "excerpt": "A practical setup for serving AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF on Colab GPUs via llama-server—using mmap lazy loading, 8-bit KV cache compression, and Cloudflare Tunnel / ngrok for local API clients.",
+    "file": "posts/qwen4-35b-colab-api.md",
+    "bodyLang": "zh-CN",
+    "externalUrl": "https://my.feishu.cn/wiki/INkfww8MriwkYukvsPFc7sWEnye?create_from=create_doc_to_wiki&from=wiki",
+    "externalLabel": "Full Feishu Doc"
+  },
+  {
+    "slug": "temporal-graph-ipnet-foundations",
+    "title": "IPNet & Dynamic Graph Learning Notes: From Static GNNs to Continuous-Time Models",
+    "date": "2026-06-15",
+    "tag": "Graph ML",
+    "readTime": "18 min read",
+    "excerpt": "Comprehensive reading notes on IPNet (Interaction Patterns Learning, biased random walks, anonymization, and ablations), transductive vs. inductive settings, Time2Vec, and a taxonomy of 11 static, discrete-time, and continuous-time dynamic graph baselines.",
+    "file": "posts/temporal-graph-ipnet-foundations.md",
+    "bodyLang": "zh-CN"
+  },
+  {
+    "slug": "axiomatic-mllm-jailbreaks",
+    "title": "Why Axiomatic Multi-Turn Attacks Bypass Multimodal Guardrails",
+    "date": "2026-03-18",
+    "tag": "MLLM Safety",
+    "readTime": "6 min read",
+    "excerpt": "Single-turn refusal filters inspect surface keywords and obvious visual cues. When an intent is decomposed into symbolic definitions, relational diagrams, and axiomatic derivation across turns, safety boundaries erode rapidly.",
+    "file": "posts/axiomatic-mllm-jailbreaks.md"
+  },
+  {
+    "slug": "adaptive-coevolutionary-networks",
+    "title": "Adaptive Coevolutionary Networks & Cooperation: Reading Notes",
+    "date": "2025-12-08",
+    "tag": "Complex Systems",
+    "readTime": "5 min read",
+    "excerpt": "Reading notes from \"Adaptive coevolutionary networks: a review\"—how bidirectional feedback between node states and network topology shapes scale-free structure and evolutionary cooperation.",
+    "file": "posts/adaptive-coevolutionary-networks.md",
+    "externalUrl": "https://zhuanlan.zhihu.com/p/1981343157309437559",
+    "externalLabel": "Original on Zhihu"
+  }
+]

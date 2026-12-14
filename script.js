@@ -807,15 +807,71 @@
     host.append(filterBar, grid);
   }
 
-  function renderBlogs(slug) {
+  let blogIndexCache = null;
+  let blogRenderSeq = 0;
+
+  async function loadBlogIndex() {
+    if (blogIndexCache) return blogIndexCache;
+    const res = await fetch('posts/index.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const list = await res.json();
+    blogIndexCache = [...list].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    return blogIndexCache;
+  }
+
+  function stripFrontmatter(md) {
+    return String(md || '').replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, '');
+  }
+
+  function renderMarkdownInto(container, mdText) {
+    const bodyMd = stripFrontmatter(mdText);
+    if (window.marked && typeof window.marked.parse === 'function') {
+      container.innerHTML = window.marked.parse(bodyMd, { gfm: true, breaks: false });
+      for (const ul of container.querySelectorAll('ul')) ul.classList.add('entries');
+      for (const ol of container.querySelectorAll('ol')) ol.classList.add('blog-ol');
+      for (const tbl of container.querySelectorAll('table')) {
+        tbl.classList.add('blog-table');
+        const wrap = el('div', { class: 'blog-table-wrap' });
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.append(tbl);
+      }
+      for (const a of container.querySelectorAll('a[href]')) {
+        const href = a.getAttribute('href') || '';
+        if (/^https?:\/\//i.test(href)) {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        }
+      }
+    } else {
+      container.append(el('pre', {}, bodyMd));
+    }
+  }
+
+  async function renderBlogs(slug) {
     const host = document.querySelector('[data-blogs]');
-    const posts = [...(SITE.blogs || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     if (!host) return;
+    const seq = ++blogRenderSeq;
+    host.replaceChildren(el('p', { class: 'mono' }, 'Loading posts…'));
+
+    let posts = [];
+    try {
+      posts = await loadBlogIndex();
+    } catch {
+      if (seq !== blogRenderSeq) return;
+      host.replaceChildren(
+        el('p', { class: 'eyebrow' }, 'Writing & Notes'),
+        el('h1', {}, 'Blogs'),
+        el('p', { class: 'lede' }, 'Unable to load posts/index.json. If previewing locally, serve via HTTP (e.g. python -m http.server) instead of file://.')
+      );
+      return;
+    }
+    if (seq !== blogRenderSeq) return;
     host.replaceChildren();
 
     if (slug) {
       const post = posts.find(p => p.slug === slug);
       if (post) {
+        document.title = `${post.title} · ${SITE.name}`;
         const navRow = el('div', { class: 'pub-actions', style: 'margin-top:0; margin-bottom:14px;' });
         navRow.append(el('a', { class: 'px-btn', href: '#/blogs' }, '← Back to Blogs'));
         if (post.externalUrl) {
@@ -832,44 +888,26 @@
         art.append(el('h1', {}, post.title), meta);
         const body = el('div', { class: 'prose' });
         if (post.bodyLang) body.setAttribute('lang', post.bodyLang);
-        for (const b of post.blocks || []) {
-          if (b.type === 'p') body.append(el('p', {}, b.text));
-          else if (b.type === 'h2') body.append(el('h2', {}, b.text));
-          else if (b.type === 'h3') body.append(el('h3', {}, b.text));
-          else if (b.type === 'h4') body.append(el('h4', {}, b.text));
-          else if (b.type === 'pre') body.append(el('pre', {}, b.text));
-          else if (b.type === 'ul') {
-            const ul = el('ul', { class: 'entries' });
-            for (const item of b.items || []) ul.append(el('li', {}, item));
-            body.append(ul);
-          } else if (b.type === 'ol') {
-            const ol = el('ol', { class: 'blog-ol' });
-            for (const item of b.items || []) ol.append(el('li', {}, item));
-            body.append(ol);
-          } else if (b.type === 'table') {
-            const wrap = el('div', { class: 'blog-table-wrap' });
-            const tbl = el('table', { class: 'blog-table' });
-            const thead = el('thead');
-            const htr = el('tr');
-            for (const h of b.headers || []) htr.append(el('th', {}, h));
-            thead.append(htr);
-            const tbody = el('tbody');
-            for (const row of b.rows || []) {
-              const tr = el('tr');
-              for (const cell of row) tr.append(el('td', {}, cell));
-              tbody.append(tr);
-            }
-            tbl.append(thead, tbody);
-            wrap.append(tbl);
-            body.append(wrap);
-          }
-        }
+        body.append(el('p', { class: 'mono' }, 'Loading article…'));
         art.append(body);
         host.append(navRow, art);
+
+        try {
+          const res = await fetch(post.file || `posts/${post.slug}.md`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const mdText = await res.text();
+          if (seq !== blogRenderSeq) return;
+          body.replaceChildren();
+          renderMarkdownInto(body, mdText);
+        } catch {
+          if (seq !== blogRenderSeq) return;
+          body.replaceChildren(el('p', {}, 'Failed to load this Markdown post.'));
+        }
         return;
       }
     }
 
+    document.title = TITLES.blogs || `Blogs · ${SITE.name}`;
     host.append(
       el('p', { class: 'eyebrow' }, 'Writing & Notes'),
       el('h1', {}, 'Blogs'),
@@ -1238,7 +1276,6 @@
   renderAbout();
   renderResearch();
   renderProjects();
-  renderBlogs('');
   renderGames();
   buildFooters();
 
@@ -1261,9 +1298,8 @@
     if (!(section in TITLES)) section = '';
 
     if (section === 'blogs') {
+      document.title = TITLES.blogs;
       renderBlogs(sub);
-      const post = sub && (SITE.blogs || []).find(b => b.slug === sub);
-      document.title = post ? `${post.title} · ${SITE.name}` : TITLES.blogs;
     } else {
       document.title = TITLES[section];
     }

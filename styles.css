@@ -356,6 +356,17 @@ a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
   font: 400 13px/1.6 var(--mono); overflow-x: auto; white-space: pre-wrap;
 }
 .blog-article .entries { margin: 12px 0 20px; font-size: 15px; }
+.blog-article .prose code:not(pre code) {
+  padding: 1px 5px; border: 1px solid var(--faint); font: 400 13.5px/1.4 var(--mono);
+}
+.blog-article .prose blockquote {
+  margin: 16px 0; padding: 10px 14px; border-left: 4px solid var(--ink);
+  color: var(--ink-soft); background: transparent;
+}
+.blog-article .prose img {
+  max-width: 100%; height: auto; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); margin: 14px 0;
+}
+.blog-article .prose hr { border: 0; border-top: 2px dashed var(--muted); margin: 28px 0; }
 .blog-ol { margin: 12px 0 20px; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; color: var(--ink-soft); }
 .blog-table-wrap { margin: 16px 0 24px; overflow-x: auto; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .blog-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; text-align: left; }
