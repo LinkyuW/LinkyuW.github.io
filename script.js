@@ -404,12 +404,19 @@
         examine(g, () => highlight(lit, g, `Chapter · ${span}`, ch.name, `${ch.blurb || ''}${count}`.trim(), ch.more, (xs + xe) / 2),
           `${ch.name}, ${span}. ${ch.blurb || ''}`);
 
-        const gap = leaves.length ? (xe - xs) / leaves.length : 0;
+        const barW = Math.max(10, xe - xs);
+        const gap = leaves.length ? barW / leaves.length : 0;
+        const leafXs = leaves.map((leaf, j) => {
+          const base = leaf.date ? xOf(utc(leaf.date)) : Math.round(xs + gap * (j + 0.5));
+          return clamp(base, xs + 3, xs + barW - 3);
+        });
         leaves.forEach((leaf, j) => {
-          const lx = Math.round(xs + gap * (j + 0.5));
+          const lx = leafXs[j];
           const len = 8 + Math.round(r() * 2) * 2;
           const top = cy - 4 - len;
-          const hitW = Math.max(10, Math.min(18, gap));
+          let minNeighbor = Infinity;
+          leafXs.forEach((ox, k) => { if (k !== j) minNeighbor = Math.min(minNeighbor, Math.abs(ox - lx)); });
+          const hitW = Number.isFinite(minNeighbor) ? clamp(Math.round(minNeighbor - 2), 8, 18) : 16;
           const node = svgEl('g', { class: 'ch-leaf' });
           node.append(
             svgEl('rect', { class: 'tl-hit', x: Math.round(lx - hitW / 2), y: top - 6, width: Math.round(hitW), height: len + 8 }),

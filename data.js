@@ -193,10 +193,10 @@ window.SITE = {
         blurb: 'B.S. in Data Science & Big Data Technology. GPA 4.08/5.00 (Rank 2/53, Top 3.8%), National Scholarship.',
         more: '#/about',
         leaves: [
-          { year: 'May 2025', title: 'Market Survey · National 3rd Prize', text: '15th National College Student Market Survey & Analysis Competition (Undergraduate Finals).' },
-          { year: 'Jul 2025', title: 'Challenge Cup · Provincial Grand Prize', text: 'Grand Prize for coupled PLUS–InVEST & MIRT forestry carbon sequestration modeling.' },
-          { year: 'Aug 2025', title: 'Statistical Modeling · Provincial 3rd Prize', text: '11th National Statistical Modeling Competition (Guangdong Division).' },
-          { year: 'Dec 2025', title: 'National Scholarship', text: 'Awarded the Chinese National Scholarship for top academic & research performance.' },
+          { year: 'May 2025', date: '2025-05-15', title: 'Market Survey · National 3rd Prize', text: '15th National College Student Market Survey & Analysis Competition (Undergraduate Finals).' },
+          { year: 'Jul 2025', date: '2025-07-15', title: 'Challenge Cup · Provincial Grand Prize', text: 'Grand Prize for coupled PLUS–InVEST & MIRT forestry carbon sequestration modeling.' },
+          { year: 'Aug 2025', date: '2025-08-15', title: 'Statistical Modeling · Provincial 3rd Prize', text: '11th National Statistical Modeling Competition (Guangdong Division).' },
+          { year: 'Dec 2025', date: '2025-12-10', title: 'National Scholarship', text: 'Awarded the Chinese National Scholarship for top academic & research performance.' },
         ],
       },
       {
@@ -208,20 +208,8 @@ window.SITE = {
         blurb: 'Double Machine Learning, Generalized Random Forests, and multilayer network coupling.',
         more: '#/research',
         leaves: [
-          { year: 'Jan 2026', title: 'First-author SCI accepted', text: 'DML study on digital-real integration & urban energy efficiency accepted in Energy Sources, Part B.' },
-          { year: '2026', title: 'Two manuscripts under review', text: 'GRF green innovation in Journal of Cleaner Production & greenwashing in Chinese Journal of Environmental Management.' },
-        ],
-      },
-      {
-        key: 'clip',
-        name: 'CLIP Fake News',
-        span: '2025.09 – 2026.06',
-        start: '2025-09-01',
-        end: '2026-06-30',
-        blurb: 'Cross-modal alignment & adaptive attention fusion with BERT, ResNet, and CLIP (89.44% Acc, 95.57% AUC on Weibo).',
-        more: '#/research',
-        leaves: [
-          { year: 'Jun 2026', title: '89.44% Acc / 95.57% AUC', text: 'Adaptive modality attention fusion validated on the Weibo multimodal benchmark.' },
+          { year: 'Jan 2026', date: '2026-01-15', title: 'First-author SCI accepted', text: 'DML study on digital-real integration & urban energy efficiency accepted in Energy Sources, Part B.' },
+          { year: '2026', date: '2026-08-15', title: 'Two manuscripts under review', text: 'GRF green innovation in Journal of Cleaner Production & greenwashing in Chinese Journal of Environmental Management.' },
         ],
       },
       {
@@ -233,8 +221,8 @@ window.SITE = {
         blurb: 'Research Assistant: three-turn concept-axiomatization jailbreak achieving >90% average ASR across frontier VLMs.',
         more: '#/research',
         leaves: [
-          { year: 'Feb 2026', title: 'FigStep & VisCo baselines', text: 'Replicated classic VLM jailbreak methods and built an axiomatic multi-turn pipeline.' },
-          { year: 'Mar 2026', title: 'SafeBench evaluation', text: 'Evaluated >90% average ASR across GPT-4o, Qwen-VL, GLM-4.5, Grok, and Claude Opus 4.5.' },
+          { year: 'Feb 2026', date: '2026-02-05', title: 'FigStep & VisCo baselines', text: 'Replicated classic VLM jailbreak methods and built an axiomatic multi-turn pipeline.' },
+          { year: 'Mar 2026', date: '2026-03-20', title: 'SafeBench evaluation', text: 'Evaluated >90% average ASR across GPT-4o, Qwen-VL, GLM-4.5, Grok, and Claude Opus 4.5.' },
         ],
       },
       {
@@ -246,8 +234,8 @@ window.SITE = {
         blurb: 'PlantGo WeChat Mini Program, SecretPaperReader (Moo), and Marketing-RSI v2.',
         more: '#/projects',
         leaves: [
-          { year: '2026', title: 'SecretPaperReader (Moo)', text: 'Stealth desktop PDF paper reader with bilingual translation and PDF annotation write-back.' },
-          { year: 'Dec 2026', title: 'Marketing-RSI v2 & PlantGo', text: 'Built zero-LoRA 8-component Harness RSI platform and PlantGo voxel Mini Program.' },
+          { year: '2026', date: '2026-06-20', title: 'SecretPaperReader (Moo)', text: 'Stealth desktop PDF paper reader with bilingual translation and PDF annotation write-back.' },
+          { year: 'Dec 2026', date: '2026-12-08', title: 'Marketing-RSI v2 & PlantGo', text: 'Built zero-LoRA 8-component Harness RSI platform and PlantGo voxel Mini Program.' },
         ],
       },
       {
